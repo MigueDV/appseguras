@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Empleado</title>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; display:flex; justify-content:center; align-items:center; height:100vh; }
+        .container { background:white; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.2); width:350px; }
+        input { width:100%; padding:8px; margin:6px 0; border-radius:4px; border:1px solid #ccc; }
+        button { width:100%; padding:10px; background:#28a745; color:white; border:none; border-radius:4px; cursor:pointer; }
+        button:hover { background:#218838; }
+        .error { color:red; font-size:0.9em; }
+        .success { color:green; font-size:0.9em; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Registro Empleado</h2>
+    <form th:action="@{/registro}" th:object="${usuarioDto}" method="post">
+        <input type="text" th:field="*{username}" placeholder="Usuario" required />
+        <input type="password" th:field="*{password}" placeholder="Contraseña" required />
+        <input type="text" th:field="*{nombreCompleto}" placeholder="Nombre Completo" required />
+        <input type="text" th:field="*{dni}" placeholder="DNI" required />
+        <button type="submit">Registrar</button>
+    </form>
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+    <p th:if="${success}" th:text="${success}" class="success"></p>
+    <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+</div>
+</body>
+</html>

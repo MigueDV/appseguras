@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administrador</title>
+    <style>
+        body { font-family: Arial; background:#f9f9f9; padding:20px; }
+        table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+        th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+        th { background:#007BFF; color:white; }
+        input { padding:6px; margin:4px 0; border-radius:4px; border:1px solid #ccc; }
+        button { padding:6px 12px; background:#28a745; color:white; border:none; border-radius:4px; cursor:pointer; }
+        button:hover { background:#218838; }
+        .error { color:red; font-size:0.9em; }
+        .success { color:green; font-size:0.9em; }
+    </style>
+</head>
+<body>
+<h2>Bienvenido Administrador</h2>
+
+<h3>Usuarios Registrados</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th><th>DNI</th><th>Rol</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.nombreCompleto}"></td>
+            <td th:text="${u.dni}"></td>
+            <td th:text="${u.rol.nombre}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Registrar Liquidación</h3>
+    <form th:action="@{/admin/planilla}" th:object="${planillaDto}" method="post">
+        <select th:field="*{usuarioId}" required>
+            <option value="" disabled selected>Seleccione Usuario</option>
+            <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombreCompleto}"></option>
+        </select>
+        <!-- SALARIO BASE-->
+            <input type="text" th:field="*{salariobase}" placeholder="Salario Base"
+                pattern="^\d+(\.\d{1,2})?$"
+                title="Solo números" required/>
+            <div class="error" th:if="${#fields.hasErrors('salariobase')}" th:errors="*{salariobase}"></div>
+
+            <!-- VACACIONES -->
+            <input type="text" th:field="*{vacaciones}" placeholder="Vacaciones"
+                pattern="^\d+(\.\d{1,2})?$"
+                title="Solo números (ej: 1500 o 1500.50)" required/>
+            <div class="error" th:if="${#fields.hasErrors('vacaciones')}" th:errors="*{vacaciones}"></div>
+
+            <!-- GRATIFICACIÓN -->
+            <input type="text" th:field="*{gratificacion}" placeholder="Gratificación"
+                pattern="^\d+(\.\d{1,2})?$"
+                title="Solo números" required/>
+            <div class="error" th:if="${#fields.hasErrors('gratificacion')}" th:errors="*{gratificacion}"></div>
+
+            <!-- CTS -->
+            <input type="text" th:field="*{cts}" placeholder="CTS"
+                pattern="^\d+(\.\d{1,2})?$"
+                title="Solo números" required/>
+            <div class="error" th:if="${#fields.hasErrors('cts')}" th:errors="*{cts}"></div>
+
+            <!-- TOTAL -->
+            <input type="text" th:field="*{total}" placeholder="Total"
+                pattern="^\d+(\.\d{1,2})?$"
+                title="Solo números" required/>
+            <div class="error" th:if="${#fields.hasErrors('total')}" th:errors="*{total}"></div>
+        <button type="submit">Registrar Boleta</button> 
+    </form>
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+    <p th:if="${success}" th:text="${success}" class="success"></p>
+
+    <form th:action="@{/admin/logout}" method="post">
+        <button type="submit" style="background:#dc3545;">Cerrar Sesión</button>
+    </form>
+</body>
+</html>

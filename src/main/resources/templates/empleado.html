@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Empleado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 80%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .error { color: red; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2 th:text="'Bienvenido, ' + ${usuario.nombreCompleto} + '!'">Bienvenido, Empleado</h2>
+
+    <!-- Mostrar mensaje de error o de "boleta no registrada" -->
+    <div th:if="${error}" class="error">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Mostrar planilla si existe -->
+    <div th:if="${planilla}">
+        <h3>Su Liquidación</h3>
+        <table>
+            <tr>
+                <th>Salario Base</th>
+                <th>Vacaciones</th>
+                <th>Gratificación</th>
+                <th>Cts</th>
+                <th>Total</th>
+            </tr>
+            <tr>
+                <td th:text="${planilla.salariobase}">Salario Base</td>
+                <td th:text="${planilla.vacaciones}">Vacaciones</td>
+                <td th:text="${planilla.gratificacion}">Gratificación</td>
+                <td th:text="${planilla.cts}">Cts</td>
+                <td th:text="${planilla.total}">Total</td>
+            </tr>
+        </table>
+    </div>
+
+    <br>
+    <a th:href="@{/empleado/logout}">Cerrar sesión</a>
+</body>
+</html>
